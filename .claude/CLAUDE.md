@@ -14,7 +14,7 @@ The Schuly **Microsoft plugin** is the only caller.
   one exception for the web app: `POST /api/auth/password/start` receives the Microsoft password
   once for the push/TOTP sign-in, holds it only in memory for that call, and never stores, caches,
   logs or returns it. Every other route still never sees a password. Do **not** add any other
-  password/credential endpoints.
+  password/credential endpoints. `POST /api/moodle/token` (`MoodleSignInClient`) takes the stored Microsoft session, not a password: it runs a Moodle site's app sign-in with Entrance and returns the Moodle token and the rotated session. Its hops stay on the site's origin, and the site must resolve to public addresses.
 - Password sign-in jobs (`src/infrastructure/password_signin/`) are **in memory only** (TTL <= 10 min, sweeper,
   max concurrent jobs, per-client and per-account rate limits). They hold progress and the result,
   never the password, so the service **must run as ONE process** (`asgi.py` pins `workers=1`; do not

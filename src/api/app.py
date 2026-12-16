@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from src.api.controllers import auth_controller, chats_controller, emojis_controller, files_controller, gifs_controller, health_controller, mail_controller, me_controller, one_note_controller, people_controller, search_controller, teams_controller
+from src.api.controllers import auth_controller, chats_controller, emojis_controller, files_controller, gifs_controller, health_controller, mail_controller, me_controller, moodle_controller, one_note_controller, people_controller, search_controller, teams_controller
 from src.api.di.service_collection import ServiceCollection, ServiceProvider
 from src.api.extensions.chats_extensions import ChatsExtensions
 from src.api.extensions.emojis_extensions import EmojisExtensions
@@ -21,6 +21,7 @@ from src.api.extensions.health_extensions import HealthExtensions
 from src.api.extensions.mail_extensions import MailExtensions
 from src.api.extensions.me_extensions import MeExtensions
 from src.api.extensions.microsoft_extensions import MicrosoftExtensions
+from src.api.extensions.moodle_extensions import MoodleExtensions
 from src.api.extensions.one_note_extensions import OneNoteExtensions
 from src.api.extensions.open_api_extensions import OpenApiExtensions
 from src.api.extensions.people_extensions import PeopleExtensions
@@ -51,6 +52,7 @@ class Program:
         SearchExtensions.add_search(services)
         EmojisExtensions.add_emojis(services)
         GifsExtensions.add_gifs(services)
+        MoodleExtensions.add_moodle(services)
         return services.build()
 
     @classmethod
@@ -68,7 +70,7 @@ class Program:
         app.state.services = provider
         ExceptionHandlingExtensions.use_schuly_exception_handling(app)
         app.add_middleware(TokenRotationMiddleware, rotation=provider.get(ITokenRotation))
-        for module in (health_controller, auth_controller, me_controller, mail_controller, one_note_controller, chats_controller, people_controller, files_controller, teams_controller, search_controller, emojis_controller, gifs_controller):
+        for module in (health_controller, auth_controller, me_controller, mail_controller, one_note_controller, chats_controller, people_controller, files_controller, teams_controller, search_controller, emojis_controller, gifs_controller, moodle_controller):
             app.include_router(module.router)
         OpenApiExtensions.use_plain_operation_names(app)
         return app
