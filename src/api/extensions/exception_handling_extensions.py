@@ -26,8 +26,8 @@ class ExceptionHandlingExtensions:
 
     @staticmethod
     async def _validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
-        # FastAPI's default 422 echoes the rejected input; for the password routes that would be the password.
-        if request.url.path.startswith("/api/auth/password"):
+        # FastAPI's default 422 echoes the rejected input; for the password routes that would be the password, for Moodle the session cookies.
+        if request.url.path.startswith(("/api/auth/password", "/api/moodle")):
             details = [{"loc": list(e.get("loc", ())), "msg": e.get("msg"), "type": e.get("type")} for e in exc.errors()]
             return JSONResponse(status_code=422, content={"status": "error", "code": "invalid_request", "message": "The request is invalid.", "detail": details})
         if request.url.path in ("/api/search", "/api/files/search"):

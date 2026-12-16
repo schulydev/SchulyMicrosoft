@@ -21,6 +21,8 @@ The student signs in once. The mobile app uses Microsoft's real page in a WebVie
 
 Each way ends in a refresh token that the **caller stores** and sends back in `X-MS-Refresh-Token`. The rotated token comes back in the same header. **The service stores nothing.**
 
+For a Moodle site whose login is Microsoft, `POST /api/moodle/token` turns the stored Microsoft sign-in session into a Moodle app token.
+
 Every route is listed at `/docs` on a running service, and [the docs](https://docs.schuly.dev/SchulyMicrosoft/) cover the flows. When Microsoft keeps throttling a call, the service waits about 60 seconds, then answers `429` with `Retry-After`.
 
 ## Run

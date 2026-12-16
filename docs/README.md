@@ -35,6 +35,16 @@ Only the Schuly plugin can call these routes:
 Sign-in jobs live in memory for up to 10 minutes, so the service must run as exactly one process.
 `asgi.py` sets `workers=1`.
 
+### Moodle sign-in
+
+`POST /api/moodle/token` signs in to a Moodle site whose login goes through Microsoft. The body
+carries the site and the stored Microsoft sign-in session. The service runs the site's app sign-in
+(`admin/tool/mobile/launch.php`), lets Entrance answer Microsoft with that session, and returns the
+Moodle app token plus the rotated session. It answers `401` when the session has expired and `422`
+when the site doesn't sign in through Microsoft. Only `https` sites on public addresses are
+accepted, and the service only follows redirects that stay on the site. The route needs the same
+two headers as the password sign-in.
+
 ## Disclaimer
 
 For educational and research purposes, and only against accounts you own. The service drives a real
